@@ -6,6 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080808">
   <meta name="description" content="PixelForgeX.dev — Web Development Studio. We ship products, not proposals.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/pixelforgex-icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/pixelforgex-icon-192.png">
   <title>PixelForgeX.dev — Connect</title>
   <style>
     :root {
@@ -103,42 +108,51 @@
       font-weight: 650
     }
 
-    .contact-prompt {
-      position: relative;
-      margin-top: 18px;
-      padding: 15px 16px;
-      border: 1px solid rgba(242, 139, 53, .2);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 12px 12px 0;
-      background: linear-gradient(100deg, rgba(242, 139, 53, .1), rgba(242, 139, 53, .025));
+    .contact-dialog {
+      width: min(390px, calc(100% - 32px));
+      max-width: calc(100% - 32px);
+      margin: auto;
+      padding: 22px;
+      border: 1px solid rgba(242, 139, 53, .28);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 100% 0, rgba(242, 139, 53, .14), transparent 44%),
+        var(--panel);
+      color: var(--text);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .58)
+    }
+
+    .contact-dialog::backdrop {
+      background: rgba(0, 0, 0, .76);
+      backdrop-filter: blur(4px)
     }
 
     .prompt-title {
       margin: 0;
-      font-size: 13px;
+      font-size: 17px;
       font-weight: 800
     }
 
     .prompt-copy {
-      margin: 5px 0 0;
+      margin: 8px 0 0;
       color: var(--muted);
-      font-size: 11px;
-      line-height: 1.5
+      font-size: 12px;
+      line-height: 1.6
     }
 
     .prompt-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-top: 11px
+      gap: 14px;
+      margin-top: 18px
     }
 
     .prompt-add,
     .prompt-dismiss {
-      min-height: 36px;
+      min-height: 42px;
       border-radius: 9px;
       font: inherit;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 750;
       cursor: pointer
     }
@@ -148,7 +162,7 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 8px 12px;
+      padding: 10px 14px;
       border: 1px solid var(--accent);
       background: var(--accent);
       color: #0b0b0b
@@ -169,6 +183,22 @@
     .prompt-add:hover,
     .prompt-dismiss:hover {
       filter: brightness(1.12)
+    }
+
+    .contact-dialog[open] {
+      animation: dialog-enter .18s ease-out
+    }
+
+    @keyframes dialog-enter {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(.98)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+      }
     }
 
     .hero {
@@ -406,18 +436,6 @@
       font-size: 18px
     }
 
-    .note {
-      margin: 22px 0 0;
-      padding: 15px 16px;
-      border: 1px solid rgba(242, 139, 53, .14);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 12px 12px 0;
-      background: linear-gradient(100deg, rgba(242, 139, 53, .08), rgba(242, 139, 53, .02));
-      color: #9d9d97;
-      font-size: 10px;
-      line-height: 1.6
-    }
-
     .save-contact {
       width: 100%;
       margin-top: 14px;
@@ -441,8 +459,55 @@
       background: rgba(242, 139, 53, .15)
     }
 
+    .install-site {
+      display: flex;
+      width: 100%;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 10px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(100deg, var(--panel), #0d0d0d);
+      color: var(--text);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: .2s transform, .2s border-color, .2s background
+    }
+
+    .install-site svg {
+      width: 17px;
+      height: 17px;
+      color: var(--accent)
+    }
+
+    .install-site:hover {
+      transform: translateY(-1px);
+      border-color: #44443e;
+      background: var(--panel2)
+    }
+
+    .install-site:disabled {
+      cursor: default;
+      opacity: .7
+    }
+
+    .install-status {
+      min-height: 15px;
+      margin: 8px 4px 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+      text-align: center
+    }
+
     footer {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 11px;
@@ -452,6 +517,12 @@
       font-size: 10px;
       font-weight: 750;
       letter-spacing: .16em
+    }
+
+    .footer-brand {
+      color: var(--accent);
+      font-weight: 850;
+      letter-spacing: .12em
     }
 
     footer strong {
@@ -494,6 +565,9 @@
       <symbol id="icon-contact" viewBox="0 0 24 24">
         <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10-3v6m-3-3h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
       </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+      </symbol>
     </svg>
 
     <header class="brand">
@@ -504,7 +578,7 @@
       </div>
     </header>
 
-    <aside class="contact-prompt" id="contact-prompt" aria-labelledby="prompt-title">
+    <dialog class="contact-dialog" id="contact-prompt" aria-labelledby="prompt-title">
       <p class="prompt-title" id="prompt-title">Save our contact for later?</p>
       <p class="prompt-copy">Keep PixelForgeX just one tap away.</p>
       <div class="prompt-actions">
@@ -514,7 +588,7 @@
         </button>
         <button class="prompt-dismiss" type="button" id="dismiss-contact-prompt">Not now</button>
       </div>
-    </aside>
+    </dialog>
 
     <section class="hero">
       <div class="eyebrow">// NFC CONNECTED</div>
@@ -584,31 +658,79 @@
       </a>
     </section>
 
-    <div class="note">
-      <strong>// FORGED WITH PIXELFORGX</strong><br>
-      Built for a quick tap. One page. Every important way to reach us.
-    </div>
-
     <button class="save-contact" type="button" id="save-contact" data-save-contact data-dismiss-prompt>+ Add to Contacts</button>
 
-    <footer><span>BUILD</span><strong>•</strong><span>LAUNCH</span><strong>•</strong><span>GROW</span></footer>
+    <button class="install-site" type="button" id="install-site">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-download"></use></svg>
+      <span>Install for Offline Use</span>
+    </button>
+    <p class="install-status" id="install-status" role="status" aria-live="polite">
+      Visit once online, then install from your browser menu to use this page offline.
+    </p>
+
+    <footer><span>BUILD</span><strong>•</strong><span>LAUNCH</span><strong>•</strong><span>GROW</span><strong>•</strong><span class="footer-brand">PIXELFORGEX</span></footer>
   </main>
   <script>
     const contactPrompt = document.getElementById("contact-prompt");
+    const installButton = document.getElementById("install-site");
+    const installStatus = document.getElementById("install-status");
+    let deferredInstallPrompt = null;
 
     document.getElementById("dismiss-contact-prompt").addEventListener("click", function () {
-      contactPrompt.hidden = true;
+      contactPrompt.close();
       document.getElementById("quick-save-contact").focus();
     });
 
     document.querySelectorAll("[data-save-contact]").forEach(function (button) {
       button.addEventListener("click", function () {
-        if (button.hasAttribute("data-dismiss-prompt")) {
-          contactPrompt.hidden = true;
+        if (button.hasAttribute("data-dismiss-prompt") && contactPrompt.open) {
+          contactPrompt.close();
         }
         saveContact();
       });
     });
+
+    contactPrompt.showModal();
+
+    window.addEventListener("beforeinstallprompt", function (event) {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installStatus.textContent = "Install this page for quick access and offline use.";
+    });
+
+    installButton.addEventListener("click", async function () {
+      if (!deferredInstallPrompt) {
+        installStatus.textContent = "To install, open your browser menu and choose Install app or Add to Home Screen. Visit once online first.";
+        return;
+      }
+
+      const installPrompt = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+
+      try {
+        await installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        installStatus.textContent = choice.outcome === "accepted"
+          ? "PixelForgeX is being installed for quick access."
+          : "No problem. You can install this page later from your browser menu.";
+      } catch (error) {
+        console.error("Could not open the install prompt.", error);
+        installStatus.textContent = "The install prompt could not open. Try Install app or Add to Home Screen from your browser menu.";
+      }
+    });
+
+    window.addEventListener("appinstalled", function () {
+      installButton.disabled = true;
+      installButton.querySelector("span").textContent = "Installed";
+      installStatus.textContent = "PixelForgeX is installed. Open it once online to make it available offline.";
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/service-worker.js").catch(function (error) {
+        console.error("Offline support could not be registered.", error);
+        installStatus.textContent = "Offline setup could not start. Check your connection and reload the page.";
+      });
+    }
 
     function saveContact() {
       const contact = [
